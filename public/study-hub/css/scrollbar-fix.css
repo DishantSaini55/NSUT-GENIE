@@ -1,0 +1,29 @@
+/* Fix for double scrollbar issue */
+html, body {
+    overflow-x: hidden;  /* Hide horizontal scrollbar */
+    overflow-y: auto;    /* Allow vertical scrolling on body only */
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Remove any overflow from main containers */
+.container, section {
+    overflow: visible;
+}
+
+/* Ensure decorative orbs don't cause scrollbar issues */
+.orb {
+    overflow: hidden;
+}
+
+/* Glass card fix */
+.glass-card {
+    overflow: hidden;
+}
+
+/* Fix for modal overflow */
+.modal {
+    overflow-y: auto;
+}

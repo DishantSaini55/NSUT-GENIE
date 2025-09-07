@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Sparkles, Heart, Calendar, Coffee, Phone, Users, Building, Clock, GraduationCap, Heart as MedicalIcon, UserCheck, MapPin, BookOpen } from 'lucide-react'
+import { Sparkles, Heart, Calendar, Coffee, Phone, Users, Building, Clock, Heart as MedicalIcon, UserCheck } from 'lucide-react'
 
 const Footer = () => {
   const quickLinks = [
@@ -11,10 +11,7 @@ const Footer = () => {
     { name: 'Societies & Clubs', href: '/societies', icon: Users },
     { name: 'CR Contacts', href: '/cr-contacts', icon: UserCheck },
     { name: 'Timetable Manager', href: '/timetable', icon: Clock },
-    { name: 'Canteen Services', href: '#', icon: Coffee, comingSoon: true },
-    { name: 'Study Hub', href: '#', icon: BookOpen, comingSoon: true },
-    { name: 'Campus Navigation', href: '#', icon: MapPin, comingSoon: true },
-    { name: 'Senior Guidance', href: '#', icon: GraduationCap, comingSoon: true }
+    { name: 'Misc. Services', href: '/campus-pulse/index.html', icon: Coffee }
   ]
 
   return (
@@ -58,10 +55,11 @@ const Footer = () => {
               {quickLinks.map((link) => (
                 <motion.a
                   key={link.name}
-                  href={link.comingSoon ? '#' : link.href}
+                  href={link.href}
                   onClick={(e) => {
-                    if (link.comingSoon) {
+                    if (link.href.includes('campus-pulse')) {
                       e.preventDefault()
+                      window.location.href = link.href
                       return
                     }
                     if (!link.href.startsWith('#')) {
@@ -70,17 +68,10 @@ const Footer = () => {
                     }
                   }}
                   whileHover={{ scale: 1.02 }}
-                  className={`flex items-center space-x-2 text-sm p-2 rounded-lg transition-all duration-200 ${
-                    link.comingSoon 
-                      ? 'text-gray-500 cursor-default' 
-                      : 'text-gray-400 hover:text-white hover:bg-gray-800 cursor-pointer'
-                  }`}
+                  className="flex items-center space-x-2 text-sm p-2 rounded-lg transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800 cursor-pointer"
                 >
                   <link.icon className="w-4 h-4" />
                   <span className="text-xs">{link.name}</span>
-                  {link.comingSoon && (
-                    <span className="text-xs bg-gray-700 text-gray-400 px-1 py-0.5 rounded">Soon</span>
-                  )}
                 </motion.a>
               ))}
             </div>

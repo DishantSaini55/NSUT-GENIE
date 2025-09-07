@@ -7,7 +7,7 @@ const Team = () => {
     {
       name: 'Dishant',
       // role: 'FULLSTACK DEVELOPER',
-      image: '/Dishu.jpg', // Using Dishant's preferred photo
+      image: '/Dishu1.jpg', // Using Dishant's preferred photo
       bio: 'Third year ECE student passionate about full-stack development and campus innovation.',
       social: {
         instagram: 'https://www.instagram.com/dishantsaini55/', // Add Instagram link when available

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Header from './components/Header'
@@ -20,7 +20,9 @@ import MedicalServicesPage from './components/MedicalServicesPage'
 import Society from './components/Society'
 import SocietyPage from './components/SocietyPage'
 import StudyHub from './components/StudyHub'
-import StudyHubPage from './components/StudyHubPage'
+import StudyHubIframe from './components/StudyHubIframe'
+import CampusPulseIframe from './components/CampusPulseIframe'
+import CampusPulseBox from './components/CampusPulseBox'
 import Launchpad from './components/Launchpad'
 import LaunchpadPage from './components/LaunchpadPage'
 import TimeTableManager from './components/TimeTableManager'
@@ -98,6 +100,7 @@ function App() {
           >
             <Hero />
             <Features />
+            <CampusPulseBox />
             <section id="map">
               <CampusMap />
             </section>
@@ -115,9 +118,10 @@ function App() {
         <Route path="/societies" element={<SocietyPage />} />
         <Route path="/cr-contacts" element={<CRContactsPage />} />
         <Route path="/timetable" element={<TimeTableManagerPage />} />
-        <Route path="/study-hub" element={<StudyHubPage />} />
+        <Route path="/study-hub" element={<StudyHubIframe />} />
         <Route path="/launchpad" element={<LaunchpadPage />} />
         <Route path="/canteen" element={<CanteenPage />} />
+        <Route path="/campus-pulse" element={<CampusPulseIframe />} />
         <Route path="/map" element={
           <Layout title="Campus Map">
             <CampusMap />

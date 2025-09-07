@@ -256,56 +256,25 @@ const CampusMap: React.FC = () => {
   return (
     <>
       {/* Regular Map View */}
-      <div className={`min-h-screen relative pt-24 overflow-hidden ${isFullScreen ? 'hidden' : ''}`}
-           style={{ 
-             background: 'radial-gradient(circle at 30% 30%, #111827, #000000 70%)',
-             color: '#ffffff'
-           }}>
+      <div className={`min-h-screen relative pt-16 overflow-hidden ${isFullScreen ? 'hidden' : ''} bg-[#0c111f] text-white`}>
         
-        {/* Decorative gradient orbs */}
-        <div className="absolute top-[-80px] left-[-80px] w-[350px] h-[350px] rounded-full opacity-60 z-[1]"
-             style={{
-               background: 'radial-gradient(circle, #6d28d9, transparent 70%)',
-               filter: 'blur(70px)'
-             }} />
-        <div className="absolute bottom-[-80px] right-[-80px] w-[350px] h-[350px] rounded-full opacity-60 z-[1]"
-             style={{
-               background: 'radial-gradient(circle, #0891b2, transparent 70%)',
-               filter: 'blur(70px)'
-             }} />
 
         <div className="container mx-auto px-4 py-8 relative z-10" style={{ maxWidth: '1400px' }}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-12"
+            className="mb-12"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-4" style={{ color: '#ffffff', lineHeight: 1.2 }}>
-              🗺️ Campus Interactive Map
-              <span className="block text-4xl md:text-5xl mt-2 font-normal italic"
-                    style={{
-                      fontFamily: 'Times New Roman, serif',
-                      background: 'linear-gradient(135deg, #8b5cf6, #22d3ee)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text'
-                    }}>
-                Navigation Hub
-              </span>
-            </h1>
-            <p className="text-xl max-w-3xl mx-auto mb-6" style={{ color: '#94a3b8', lineHeight: 1.7 }}>
+            <div className="flex items-center mb-1">
+              <svg className="w-5 h-5 text-blue-400 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+              </svg>
+              <h1 className="text-3xl font-bold text-white">Interactive Campus Map</h1>
+            </div>
+            <p className="text-gray-400 text-sm ml-7">
               Explore NSUT campus with interactive navigation and real-time location discovery
             </p>
-            <div className="flex items-center justify-center gap-4" style={{ color: '#94a3b8' }}>
-              <span className="flex items-center gap-2">📍 {campusLocations.length}+ Locations</span>
-              <span>•</span>
-              <span className="flex items-center gap-2">🔍 Smart Search</span>
-              <span>•</span>
-              <span className="flex items-center gap-2">📊 GPS Coordinates</span>
-              <span>•</span>
-              <span className="flex items-center gap-2">🆔 Location IDs</span>
-            </div>
           </motion.div>
 
           {/* Search and Controls */}
@@ -313,28 +282,14 @@ const CampusMap: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative rounded-3xl p-8 mb-8 overflow-hidden"
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)'
-            }}
+            className="relative rounded-3xl p-8 mb-8 overflow-hidden bg-[#0f172a] border border-gray-800"
           >
-            {/* Shimmer effect */}
-            <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-600"
-                 style={{
-                   background: 'linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05), transparent)',
-                   transform: 'translateX(-100%)',
-                   animation: 'shimmer 2s infinite'
-                 }} />
             
             <div className="grid md:grid-cols-2 gap-8 relative z-10">
               {/* Search Section */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold mb-6 flex items-center gap-3" style={{ color: '#ffffff' }}>
-                  🔍 Location Search
+                  Location Search
                 </h3>
                 <div className="relative">
                   <input
@@ -342,65 +297,45 @@ const CampusMap: React.FC = () => {
                     placeholder="Search by location name or ID..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full px-6 py-4 rounded-xl text-lg transition-all focus:outline-none focus:ring-4"
+                    className="w-full px-6 py-4 rounded-xl text-lg transition-all focus:outline-none focus:ring-2 focus:ring-purple-500"
                     style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                      border: '2px solid rgba(255, 255, 255, 0.1)',
-                      color: '#ffffff',
-                      backdropFilter: 'blur(10px)',
-                      WebkitBackdropFilter: 'blur(10px)'
-                    }}
-                    onFocus={(e) => {
-                      e.target.style.borderColor = 'rgba(139, 92, 246, 0.5)';
-                      e.target.style.boxShadow = '0 0 0 4px rgba(139, 92, 246, 0.1)';
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                      e.target.style.boxShadow = 'none';
+                      backgroundColor: 'rgba(30, 41, 59, 0.8)',
+                      border: '1px solid rgba(99, 102, 241, 0.4)',
+                      color: '#ffffff'
                     }}
                   />
-                  <div className="absolute right-4 top-1/2 transform -translate-y-1/2" style={{ color: '#94a3b8' }}>
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                   </div>
                   {suggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 rounded-xl border mt-2 z-10 max-h-64 overflow-y-auto"
-                         style={{
-                           backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                           backdropFilter: 'blur(10px)',
-                           WebkitBackdropFilter: 'blur(10px)',
-                           boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)'
-                         }}>
+                    <div className="absolute top-full left-0 right-0 rounded-xl mt-2 z-10 max-h-80 overflow-y-auto bg-[#121927] border border-gray-800">
                       {suggestions.map((suggestion, index) => {
                         const location = campusLocations.find(loc => loc.name === suggestion);
                         return (
                           <div
                             key={index}
                             onClick={() => highlightLocation(suggestion)}
-                            className="px-6 py-4 cursor-pointer border-b last:border-b-0 transition-all duration-300 hover:transform hover:scale-[1.02]"
-                            style={{
-                              color: '#1f2937',
-                              borderColor: '#e5e7eb'
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = 'rgba(139, 92, 246, 0.1)';
-                              e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.3)';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = 'transparent';
-                              e.currentTarget.style.borderColor = '#e5e7eb';
-                            }}
+                            className="px-4 py-4 cursor-pointer border-b border-gray-800 last:border-b-0 transition-all duration-300 hover:bg-gray-800"
                           >
-                            <div className="flex items-center gap-3">
-                              <span className="text-2xl">📍</span>
+                            <div className="flex items-start gap-3">
+                              <div className="mt-1">
+                                <svg className="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                                </svg>
+                              </div>
                               <div className="flex-1">
-                                <div className="font-medium text-lg">{suggestion}</div>
+                                <div className="font-medium text-white">{suggestion}</div>
                                 {location && (
-                                  <div className="text-sm flex items-center gap-2" style={{ color: '#6b7280' }}>
-                                    <span className="px-2 py-1 rounded text-xs font-mono" style={{ backgroundColor: '#e5e7eb' }}>ID: {location.id}</span>
-                                    <span>📊 {location.coordinates[1].toFixed(4)}, {location.coordinates[0].toFixed(4)}</span>
+                                  <div className="mt-1">
+                                    <div className="text-xs text-gray-400">ID: {location.id}</div>
+                                    <div className="text-xs text-gray-400 flex items-center gap-2">
+                                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                                      </svg>
+                                      {location.coordinates[1].toFixed(4)}, {location.coordinates[0].toFixed(4)}
+                                    </div>
                                   </div>
                                 )}
                               </div>
@@ -411,48 +346,29 @@ const CampusMap: React.FC = () => {
                     </div>
                   )}
                 </div>
-                <div className="text-sm flex items-center gap-2" style={{ color: '#94a3b8' }}>
-                  <span>💡 Tip:</span>
-                  <span>Search by name, ID, or click markers for details with coordinates</span>
+                <div className="text-xs text-gray-500 mt-2">
+                  Search by name, ID, or click markers for details with coordinates
                 </div>
               </div>
 
               {/* Quick Access */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold mb-6 flex items-center gap-3" style={{ color: '#ffffff' }}>
-                  ⚡ Popular Locations
+                  Popular Locations
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   {quickLocations.map((location) => (
                     <button
                       key={location}
                       onClick={() => highlightLocation(location)}
-                      className="px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-500 transform hover:scale-105 hover:-translate-y-1 relative overflow-hidden"
-                      style={{
-                        background: 'linear-gradient(135deg, #6d28d9, #0891b2)',
-                        color: '#ffffff',
-                        boxShadow: '0 10px 20px rgba(0, 0, 0, 0.2)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.boxShadow = '0 20px 40px rgba(109, 40, 217, 0.4)';
-                        e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.5)';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
-                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                      }}
+                      className="px-4 py-3 rounded-xl text-sm text-center text-white transition-all duration-300 hover:bg-indigo-600 bg-gradient-to-r from-indigo-500 to-purple-600"
                     >
-                      {location.includes('Hostel') ? '🏠' : 
-                       location.includes('Block') ? '🏢' :
-                       location.includes('Gate') ? '🚪' :
-                       location.includes('Sports') ? '🏃' :
-                       location.includes('Library') ? '📚' : '🏛️'} {location.replace(/Block|Hostel \d+/g, '').trim()}
+                      {location.replace(/Block|Hostel \d+/g, '').trim()}
                     </button>
                   ))}
                 </div>
-                <div className="text-sm flex items-center gap-2 mt-4" style={{ color: '#94a3b8' }}>
-                  <span>🎯 Quick access to frequently visited campus locations</span>
+                <div className="text-xs text-gray-500 mt-4">
+                  Quick access to frequently visited campus locations
                 </div>
               </div>
             </div>
@@ -461,44 +377,16 @@ const CampusMap: React.FC = () => {
             <div className="flex flex-wrap gap-4 mt-6">
               <button
                 onClick={openFullScreenMap}
-                className="px-8 py-4 rounded-xl font-semibold transition-all duration-500 transform hover:scale-105 hover:-translate-y-1 flex items-center gap-3 text-lg relative overflow-hidden"
-                style={{
-                  background: 'linear-gradient(135deg, #0891b2, #22d3ee)',
-                  color: '#ffffff',
-                  boxShadow: '0 10px 20px rgba(0, 0, 0, 0.2)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 20px 40px rgba(8, 145, 178, 0.4)';
-                  e.currentTarget.style.borderColor = 'rgba(34, 211, 238, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                }}
+                className="px-6 py-3 rounded-lg font-medium text-white transition-all duration-300 hover:bg-cyan-600 bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center"
               >
-                🔍 Open Full Screen Map
+                Open Full Screen Map
               </button>
               {currentMarkers.length > 0 && (
                 <button
                   onClick={clearRoute}
-                  className="px-8 py-4 rounded-xl font-semibold transition-all duration-500 transform hover:scale-105 hover:-translate-y-1 text-lg relative overflow-hidden"
-                  style={{
-                    background: 'linear-gradient(135deg, #dc2626, #f97316)',
-                    color: '#ffffff',
-                    boxShadow: '0 10px 20px rgba(0, 0, 0, 0.2)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.boxShadow = '0 20px 40px rgba(220, 38, 38, 0.4)';
-                    e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.5)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                  }}
+                  className="px-6 py-3 rounded-lg font-medium text-white transition-all duration-300 hover:bg-red-600 bg-gradient-to-r from-red-500 to-rose-600"
                 >
-                  🗑️ Clear Selection
+                  Clear Selection
                 </button>
               )}
             </div>
@@ -509,31 +397,25 @@ const CampusMap: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="relative rounded-3xl p-6 overflow-hidden"
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)'
-            }}
+            className="relative rounded-lg overflow-hidden bg-[#0f172a] border border-gray-800"
           >
-            {/* Shimmer effect */}
-            <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-600"
-                 style={{
-                   background: 'linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05), transparent)',
-                   transform: 'translateX(-100%)',
-                   animation: 'shimmer 2s infinite'
-                 }} />
 
-            <div className="flex items-center justify-between mb-6 relative z-10">
-              <h3 className="text-2xl font-bold flex items-center gap-3" style={{ color: '#ffffff' }}>
-                🗺️ Interactive Campus Map
-              </h3>
-              <div className="flex items-center gap-2 text-sm" style={{ color: '#94a3b8' }}>
-                <span>🌍 OpenStreetMap</span>
-                <span>•</span>
-                <span>📡 Real-time Data</span>
+            <div className="flex items-center justify-between p-3 relative z-10">
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C7.589 2 4 5.589 4 9.995 3.971 16.44 11.696 21.784 12 22c0 0 8.029-5.56 8-12 0-4.411-3.589-8-8-8zm0 12c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                </svg>
+                <h3 className="text-lg font-bold text-white">Interactive Campus Map</h3>
+              </div>
+              <div className="flex items-center text-xs text-gray-400">
+                <span className="flex items-center">
+                  <svg className="w-3 h-3 mr-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                  </svg>
+                  OpenStreetMap
+                </span>
+                <span className="mx-2">•</span>
+                <span>Real-time Data</span>
               </div>
             </div>
             

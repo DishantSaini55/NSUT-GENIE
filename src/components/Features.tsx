@@ -1,21 +1,17 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { 
   Calendar, 
   MapPin, 
   Users, 
   BookOpen, 
-  MessageCircle, 
-  Bell,
   Clock,
   GraduationCap,
   Building,
   Phone,
-  Star,
-  Headphones,
   Heart,
-  UserCheck,
-  Coffee
+  UserCheck
 } from 'lucide-react'
 import EventBoard from './EventBoard'
 import MedicalServices from './MedicalServices'
@@ -29,6 +25,7 @@ import CanteenQueue from './CanteenQueue'
 interface FeaturesProps {}
 
 const Features: React.FC<FeaturesProps> = () => {
+  const navigate = useNavigate()
   const [isEventBoardOpen, setIsEventBoardOpen] = useState(false)
   const [isMedicalServicesOpen, setIsMedicalServicesOpen] = useState(false)
   const [isFacultyDirectoryOpen, setIsFacultyDirectoryOpen] = useState(false)
@@ -118,14 +115,6 @@ const Features: React.FC<FeaturesProps> = () => {
       description: 'Easily connect with your Class Representatives (CRs) for important class announcements, exam updates, and academic support.',
       color: 'from-teal-500 to-teal-600',
       link: 'Contact CRs'
-    },
-    {
-      icon: Coffee,
-      title: 'Canteen Services',
-      description: 'Explore campus dining options, check real-time queue status, browse menus, and discover the best food across all canteens. Your complete campus dining companion.',
-      color: 'from-orange-500 to-red-500',
-      link: 'Coming Soon',
-      textOnly: true
     }
   ]
 
@@ -167,39 +156,31 @@ const Features: React.FC<FeaturesProps> = () => {
               transition={{ duration: 0.7, delay: index * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.02 }}
-              className={`relative overflow-hidden rounded-2xl border border-white/10 shadow-lg backdrop-blur-xl bg-white/5 group hover:shadow-2xl transition-all duration-300 min-h-[320px] ${
-                feature.textOnly ? 'cursor-default' : 'cursor-pointer'
-              }`}
+              className={`relative overflow-hidden rounded-2xl border border-white/10 shadow-lg backdrop-blur-xl bg-white/5 group hover:shadow-2xl transition-all duration-300 min-h-[320px] cursor-pointer`}
               onClick={() => {
-                // Don't navigate if it's text only
-                if (feature.textOnly) {
-                  return;
-                }
                 
                 if (feature.title === 'Event Board') {
-                  window.open('/events', '_blank')
+                  navigate('/events')
                 } else if (feature.title === 'Medical Services') {
-                  window.open('/medical', '_blank')
+                  navigate('/medical')
                 } else if (feature.title === 'Faculty Directory') {
-                  window.open('/faculty', '_blank')
+                  navigate('/faculty')
                 } else if (feature.title === 'Hostel Information') {
-                  window.open('/hostels', '_blank')
+                  navigate('/hostels')
                 } else if (feature.title === 'PhoneBook') {
-                  window.open('/phonebook', '_blank')
+                  navigate('/phonebook')
                 } else if (feature.title === 'Societies & Clubs') {
-                  window.open('/societies', '_blank')
+                  navigate('/societies')
                 } else if (feature.title === 'CR Contacts') {
-                  window.open('/cr-contacts', '_blank')
+                  navigate('/cr-contacts')
                 } else if (feature.title === 'Timetable Manager') {
-                  window.open('/timetable', '_blank')
+                  navigate('/timetable')
                 } else if (feature.title === 'Campus Navigation') {
-                  window.open('/map', '_blank')
+                  navigate('/map')
                 } else if (feature.title === 'Study Hub') {
-                  window.open('/study-hub', '_blank')
+                  navigate('/study-hub')
                 } else if (feature.title === 'Senior Guidance') {
-                  window.open('/launchpad', '_blank')
-                } else if (feature.title === 'Canteen Services') {
-                  window.open('/canteen', '_blank')
+                  navigate('/launchpad')
                 }
               }}
             >

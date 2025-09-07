@@ -8,16 +8,14 @@ import {
   Star,
   ChefHat,
   Utensils,
-  DollarSign,
   Timer,
   Bell,
   TrendingUp,
-  Calendar,
   Phone,
   Mail,
-  CheckCircle,
-  AlertCircle,
-  Zap
+  Zap,
+  ArrowRight,
+  ShoppingCart
 } from 'lucide-react'
 
 interface MenuItem {
@@ -51,6 +49,11 @@ const CanteenPage = () => {
   const [selectedCanteen, setSelectedCanteen] = useState('main')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [cartItems, setCartItems] = useState<string[]>([])
+
+  const redirectToCanteenSystem = () => {
+    // Open CampusPulse directly in the current window
+    window.location.href = '/campus-pulse/index.html'
+  }
 
   const canteens: Canteen[] = [
     {
@@ -242,9 +245,31 @@ const CanteenPage = () => {
                   Canteen
                 </span>
               </h1>
-              <p className="font-sans text-lg font-normal leading-8 text-gray-400 max-w-3xl mx-auto">
+              <p className="font-sans text-lg font-normal leading-8 text-gray-400 max-w-3xl mx-auto mb-8">
                 Discover delicious food options across campus. Check real-time wait times, browse menus, and order your favorite meals from multiple canteens.
               </p>
+              
+              {/* CTA Button for New Canteen System */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="mb-8"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={redirectToCanteenSystem}
+                  className="px-8 py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold rounded-xl hover:from-red-500 hover:to-orange-500 transition-all duration-300 flex items-center space-x-3 mx-auto text-lg shadow-lg shadow-orange-500/30"
+                >
+                  <ShoppingCart className="w-6 h-6" />
+                  <span>Explore Campus Pulse</span>
+                  <ArrowRight className="w-5 h-5" />
+                </motion.button>
+                <p className="text-gray-400 text-sm mt-3">
+                  🎉 Access Campus Pulse services, including canteen features
+                </p>
+              </motion.div>
             </motion.div>
 
             {/* Canteen Selection */}

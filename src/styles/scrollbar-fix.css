@@ -1,0 +1,23 @@
+/* Fix for double scrollbar issue in the main application */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+iframe {
+  overflow: hidden;
+  border: none;
+}
+
+/* Remove any extra overflow that might be causing scrollbars */
+#root {
+  overflow-x: hidden;
+}
+
+/* Fix for iframes to prevent double scrollbars */
+.iframe-container {
+  overflow: hidden;
+}
