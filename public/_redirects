@@ -1,0 +1,11 @@
+# Ensure campus-pulse SPA routing works
+/campus-pulse/*    /campus-pulse/index.html   200
+
+# Ensure study-hub SPA routing works
+/study-hub/*    /study-hub/index.html   200
+
+# Fallback for 404 errors
+/404    /fallback.html    404
+
+# Main SPA redirect - must be last
+/*    /index.html   200

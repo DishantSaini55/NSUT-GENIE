@@ -1,0 +1,47 @@
+/* Additional fixes for Study Hub scrollbar issues */
+
+/* Ensure we're using a single scrollbar approach */
+html {
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: rgba(139, 92, 246, 0.5) rgba(0, 0, 0, 0.1); /* For Firefox */
+}
+
+html::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+html::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1); /* Track color */
+}
+
+html::-webkit-scrollbar-thumb {
+    background-color: rgba(139, 92, 246, 0.5); /* Thumb color */
+    border-radius: 4px; /* Rounded corners */
+}
+
+/* Prevent any other element from showing scrollbars */
+body, section, .container, div:not(.modal-content) {
+    -ms-overflow-style: none !important; /* IE and Edge */
+    scrollbar-width: none !important; /* Firefox */
+}
+
+body::-webkit-scrollbar, 
+section::-webkit-scrollbar, 
+.container::-webkit-scrollbar,
+div:not(.modal-content)::-webkit-scrollbar {
+    display: none !important; /* Chrome, Safari, Opera */
+    width: 0 !important;
+}
+
+/* Ensure content doesn't overflow horizontally */
+.container {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Make sure the sticky header doesn't create scroll issues */
+header {
+    width: 100%;
+    position: fixed;
+    z-index: 1000;
+}

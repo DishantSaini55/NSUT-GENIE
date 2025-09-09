@@ -1,0 +1,35 @@
+[build]
+  publish = "dist"
+  command = "chmod +x netlify-build.sh && ./netlify-build.sh"
+
+# Custom headers to ensure correct content types and cache control
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Cache-Control = "public, max-age=3600"
+
+# Handle fallback for 404 errors with custom page
+[[redirects]]
+  from = "/404"
+  to = "/fallback.html"
+  status = 404
+
+# Ensure campus-pulse SPA routing works
+[[redirects]]
+  from = "/campus-pulse/*"
+  to = "/campus-pulse/index.html"
+  status = 200
+
+# Ensure study-hub SPA routing works
+[[redirects]]
+  from = "/study-hub/*"
+  to = "/study-hub/index.html"
+  status = 200
+
+# Main SPA redirect - must be last
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

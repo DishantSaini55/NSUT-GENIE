@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <link rel="icon" type="image/svg+xml" href="/genie-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NSUT Campus Navigator - A comprehensive guide to campus resources, services, and information" />
+    <meta name="theme-color" content="#2d0a54" />
+    <title>Genie - NSUT Campus Navigator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Fallback script to help with SPA routing
+      (function() {
+        // Detect 404 errors that might occur with SPA routing
+        if (window.location.pathname !== '/' && !window.location.pathname.includes('campus-pulse') && !window.location.pathname.includes('study-hub')) {
+          console.log('Handling SPA navigation fallback');
+          // Check if this is a valid route in your app before redirecting
+          if (window.location.pathname.startsWith('/404')) {
+            window.location.href = '/fallback.html';
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      <div style="text-align: center; padding: 20px; font-family: 'Inter', sans-serif;">
+        You need to enable JavaScript to run this app.
+      </div>
+    </noscript>
+  </body>
+</html>
