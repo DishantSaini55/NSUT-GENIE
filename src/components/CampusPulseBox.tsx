@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import React from 'react';
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
 import { motion } from 'framer-motion';
 import { ArrowRight, FastForward } from 'lucide-react';
 

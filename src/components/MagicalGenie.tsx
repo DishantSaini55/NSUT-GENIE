@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import React from 'react'
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
 import { motion } from 'framer-motion'
 import { Sparkles, Stars, Zap, Wind } from 'lucide-react'
 
@@ -42,7 +46,10 @@ const MagicalGenie = () => {
               top: '50%',
               left: '50%',
               transformOrigin: 'bottom center',
+<<<<<<< HEAD
               transform: `translate(-50%, -50%) rotate(${i * 24}deg) translateY(-${60 + i * 10}px)`,
+=======
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
             }}
             animate={{
               rotate: [0, 360],
@@ -54,6 +61,12 @@ const MagicalGenie = () => {
               scale: { duration: 2, repeat: Infinity, ease: "easeInOut", delay: i * 0.1 },
               opacity: { duration: 2, repeat: Infinity, ease: "easeInOut", delay: i * 0.1 },
             }}
+<<<<<<< HEAD
+=======
+            style={{
+              transform: `translate(-50%, -50%) rotate(${i * 24}deg) translateY(-${60 + i * 10}px)`,
+            }}
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
           />
         ))}
 

@@ -1,14 +1,22 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+<<<<<<< HEAD
 import { Mail, MapPin, Phone, Send, Instagram, Linkedin, CheckCircle, AlertCircle } from 'lucide-react'
 
 const Contact = () => {
+=======
+import { Mail, MapPin, Phone, Send, Instagram, Linkedin } from 'lucide-react'
+
+const Contact = () => {
+  const [activeTab, setActiveTab] = useState('query')
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
   const [formData, setFormData] = useState({
     type: 'query',
     name: '',
     email: '',
     message: ''
   })
+<<<<<<< HEAD
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null
@@ -63,6 +71,13 @@ const Contact = () => {
     } finally {
       setIsSubmitting(false)
     }
+=======
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission
+    console.log('Form submitted:', formData)
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -73,6 +88,10 @@ const Contact = () => {
   }
   
   const handleTabChange = (tab: string) => {
+<<<<<<< HEAD
+=======
+    setActiveTab(tab)
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     setFormData({
       ...formData,
       type: tab
@@ -134,6 +153,7 @@ const Contact = () => {
             
             <div className="relative z-10">
               <form onSubmit={handleSubmit} className="space-y-6">
+<<<<<<< HEAD
                 {/* Status Message */}
                 {submitStatus.type && (
                   <motion.div
@@ -157,6 +177,8 @@ const Contact = () => {
                   </motion.div>
                 )}
 
+=======
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
                 {/* Form Type Selection */}
                 <div className="flex space-x-2 mb-6 border-b border-white/20">
                   {[
@@ -238,6 +260,7 @@ const Contact = () => {
                 {/* Submit Button */}
                 <motion.button
                   type="submit"
+<<<<<<< HEAD
                   disabled={isSubmitting}
                   whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
                   whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
@@ -258,6 +281,14 @@ const Contact = () => {
                       Send Message
                     </>
                   )}
+=======
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full flex items-center justify-center bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-purple-600 hover:to-cyan-500 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg"
+                >
+                  <Send className="w-5 h-5 mr-2" />
+                  Send Message
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
                 </motion.button>
               </form>
             </div>

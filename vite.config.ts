@@ -5,9 +5,12 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+<<<<<<< HEAD
     port: 3000,
     host: 'localhost',
     open: true,
+=======
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     fs: {
       // Allow serving files from one level up to the project root
       allow: ['..']

@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+=======
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ArrowRight, Sparkles } from 'lucide-react'
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
 import MagicalGenie from './MagicalGenie'
 
 const Hero = () => {

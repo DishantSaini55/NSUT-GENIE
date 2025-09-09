@@ -1,13 +1,23 @@
+<<<<<<< HEAD
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, Mic } from 'lucide-react'
+=======
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { X, Send, Sparkles, Mic } from 'lucide-react'
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState([
     {
       id: 1,
+<<<<<<< HEAD
       text: "✨ Hi! I'm Campus Genie, your AI-powered campus assistant!\n\nI have comprehensive access to NSUT campus data including:\n\n📚 Academic: Library hours, Study materials, Exam schedules\n🏠 Campus Life: Hostel info, Mess timings, Current events\n🏥 Services: Medical staff, Emergency contacts, Banking\n👥 Communities: 38+ Societies, Technical & Cultural clubs\n� Directory: Complete contact numbers for all departments\n🗺️ Navigation: Campus map, Building locations\n💻 Digital Services: Campus Pulse, Study Hub features\n\n🎯 Real-time data includes:\n• Live events (August 2025 orientations)\n• Doctor schedules & availability\n• Society Instagram handles\n• Complete phone directory\n• Study resources for all subjects\n\nHow can I assist you today? Try asking:\n'What events are happening?' or 'Show me library hours'",
+=======
+      text: "✨ Hi! I'm Campus Genie, your AI-powered campus assistant!\n\nI have access to comprehensive NSUT campus data including:\n📚 Library hours & facilities\n🏠 Hostel information & mess timings\n📋 Exam schedules & academic info\n👨‍🏫 Faculty contacts & departments\n🗺️ Campus navigation & locations\n🎉 Events & activities\n📞 Important contact numbers\n\nHow can I assist you today?",
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
       sender: 'bot',
       timestamp: new Date()
     }
@@ -64,7 +74,11 @@ const ChatBot = () => {
       },
       location: "Main Academic Block, Ground Floor",
       facilities: ["Study halls", "Computer lab", "Reference section", "Group study rooms", "Printing services"],
+<<<<<<< HEAD
       contact: "library@nsut.ac.in | 011-25000183"
+=======
+      contact: "library@nsut.ac.in | +91-11-2590-1000"
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     },
     hostels: {
       boys: {
@@ -92,6 +106,7 @@ const ChatBot = () => {
       "Medical Center", "Cafeteria", "ATM", "Stationary Shop", "Parking Area"
     ],
     contacts: {
+<<<<<<< HEAD
       admission: "9205475102 / 9205475103 / 011-25099290",
       academic: "011-2509-9017",
       hostel: "011-25099072",
@@ -191,6 +206,21 @@ const ChatBot = () => {
       admissionHelpline: "9205475102",
       academicOffice: "011-2509-9017"
     }
+=======
+      admission: "+91-11-2590-1010",
+      academic: "+91-11-2590-1020", 
+      hostel: "+91-11-2590-1030",
+      medical: "+91-11-2590-1040",
+      security: "+91-11-2590-1050"
+    },
+    events: [
+      "Annual Tech Fest - Moksha (October)",
+      "Cultural Fest - Zealicon (March)", 
+      "Sports Meet (November)",
+      "Industry Connect Sessions (Monthly)",
+      "Research Symposium (February)"
+    ]
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
   }
 
   const getBotResponse = (message: string) => {
@@ -199,6 +229,7 @@ const ChatBot = () => {
     // Library related queries
     if (lowerMessage.includes('library')) {
       if (lowerMessage.includes('hours') || lowerMessage.includes('time')) {
+<<<<<<< HEAD
         return `📚 Library Hours:\n• Weekdays: ${campusData.library.hours.weekdays}\n• Weekends: ${campusData.library.hours.weekends}\n• Holidays: ${campusData.library.hours.holidays}\n\n📍 Location: ${campusData.library.location}\n📞 Contact: ${campusData.library.contact}`
       } else if (lowerMessage.includes('contact')) {
         return `📞 Library Contact: ${campusData.library.contact}\n📍 Location: ${campusData.library.location}`
@@ -206,11 +237,21 @@ const ChatBot = () => {
         return `🏛️ Library Facilities:\n${campusData.library.facilities.map(f => `• ${f}`).join('\n')}\n\n📞 Need help? Call: ${campusData.contacts.library}`
       }
       return `📚 Central Library Information:\n• Location: ${campusData.library.location}\n• Hours: ${campusData.library.hours.weekdays} (Weekdays)\n• Contact: ${campusData.library.contact}\n• Facilities: Study halls, Computer lab, Reference section\n\nWhat specific information do you need about the library?`
+=======
+        return `📚 Library Hours:\n• Weekdays: ${campusData.library.hours.weekdays}\n• Weekends: ${campusData.library.hours.weekends}\n• Holidays: ${campusData.library.hours.holidays}\n\nLocation: ${campusData.library.location}`
+      } else if (lowerMessage.includes('contact')) {
+        return `📞 Library Contact: ${campusData.library.contact}\nLocation: ${campusData.library.location}`
+      } else if (lowerMessage.includes('facilities')) {
+        return `🏛️ Library Facilities:\n${campusData.library.facilities.map(f => `• ${f}`).join('\n')}\n\nNeed directions to any specific section?`
+      }
+      return `📚 Central Library Information:\n• Location: ${campusData.library.location}\n• Hours: ${campusData.library.hours.weekdays} (Weekdays)\n• Facilities: Study halls, Computer lab, Reference section\n\nWhat specific information do you need about the library?`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
     
     // Hostel related queries
     else if (lowerMessage.includes('hostel')) {
       if (lowerMessage.includes('boys') || lowerMessage.includes('boy')) {
+<<<<<<< HEAD
         return `🏠 Boys Hostel Information:\n• Location: ${campusData.hostels.boys.location}\n• Capacity: ${campusData.hostels.boys.capacity}\n• Facilities: ${campusData.hostels.boys.facilities.join(', ')}\n• Mess Timings: ${campusData.hostels.boys.messTimings}\n\n📞 Hostel Office: ${campusData.contacts.hostel}`
       } else if (lowerMessage.includes('girls') || lowerMessage.includes('girl')) {
         return `🏠 Girls Hostel Information:\n• Location: ${campusData.hostels.girls.location}\n• Capacity: ${campusData.hostels.girls.capacity}\n• Facilities: ${campusData.hostels.girls.facilities.join(', ')}\n• Mess Timings: ${campusData.hostels.girls.messTimings}\n\n📞 Hostel Office: ${campusData.contacts.hostel}`
@@ -262,20 +303,44 @@ const ChatBot = () => {
     // Exam and schedule queries
     else if (lowerMessage.includes('exam') || lowerMessage.includes('schedule') || lowerMessage.includes('timetable')) {
       return `📋 Academic Information:\n• Exam schedules: Released 2 weeks before exam period\n• Mid-sem: Usually March & October\n• End-sem: Usually May & December\n• Check student portal for latest updates\n\n⏰ Timetable Manager:\n• Create personal schedule\n• Manage deadlines\n• Export to PDF/CSV\n\n🎯 Access: Menu → Timetable Manager\nWhich semester or subject schedule do you need?`
+=======
+        return `🏠 Boys Hostel Information:\n• Location: ${campusData.hostels.boys.location}\n• Capacity: ${campusData.hostels.boys.capacity}\n• Facilities: ${campusData.hostels.boys.facilities.join(', ')}\n• Mess Timings: ${campusData.hostels.boys.messTimings}`
+      } else if (lowerMessage.includes('girls') || lowerMessage.includes('girl')) {
+        return `🏠 Girls Hostel Information:\n• Location: ${campusData.hostels.girls.location}\n• Capacity: ${campusData.hostels.girls.capacity}\n• Facilities: ${campusData.hostels.girls.facilities.join(', ')}\n• Mess Timings: ${campusData.hostels.girls.messTimings}`
+      } else if (lowerMessage.includes('mess') || lowerMessage.includes('food')) {
+        return `🍽️ Mess Timings for both hostels:\n• Breakfast: 7:30-9:30 AM\n• Lunch: 12:30-2:30 PM\n• Dinner: 7:30-9:30 PM\n\nWhich hostel are you asking about specifically?`
+      }
+      return `🏠 Hostel Information:\n• Boys Hostel: ${campusData.hostels.boys.location}\n• Girls Hostel: ${campusData.hostels.girls.location}\n\nWould you like specific details about either hostel?`
+    }
+    
+    // Exam and schedule queries
+    else if (lowerMessage.includes('exam') || lowerMessage.includes('schedule')) {
+      return `📋 Exam Information:\n• Exam schedules are released 2 weeks before exam period\n• Check student portal for latest updates\n• Mid-sem exams: Usually in March & October\n• End-sem exams: Usually in May & December\n\nWhich semester or subject schedule do you need?`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
     
     // Faculty and department queries
     else if (lowerMessage.includes('faculty') || lowerMessage.includes('professor') || lowerMessage.includes('department')) {
+<<<<<<< HEAD
       return `👨‍🏫 NSUT Departments:\n${campusData.departments.slice(0, 8).map(d => `• ${d}`).join('\n')}\n...and more!\n\n📞 Academic Office: ${campusData.contacts.academic}\n\n🎯 Complete Faculty Directory available with:\n• Contact details\n• Office hours\n• Specializations\n\nAccess: Menu → Faculty Directory\nWhich department are you looking for?`
     }
     
     // Location and map queries
     else if (lowerMessage.includes('map') || lowerMessage.includes('location') || lowerMessage.includes('direction') || lowerMessage.includes('campus')) {
       return `🗺️ Campus Navigation:\n• Interactive campus map available\n• Key locations: Library, Hostels, Departments, Sports Complex\n• Campus area: 40 acres with modern infrastructure\n\n📍 Major Buildings:\n• Academic Block\n• Administrative Block\n• Hostel Complex\n• Medical Center\n• Sports Complex\n\n🎯 Access: Menu → Campus Map\nWhich specific building are you looking for?`
+=======
+      return `👨‍🏫 Departments at NSUT:\n${campusData.departments.slice(0, 6).map(d => `• ${d}`).join('\n')}\n\nWhich department's faculty are you looking for? I can provide contact details and office hours.`
+    }
+    
+    // Location and map queries
+    else if (lowerMessage.includes('map') || lowerMessage.includes('location') || lowerMessage.includes('direction')) {
+      return `🗺️ Campus Navigation:\n• Use our interactive campus map for detailed directions\n• Key locations: Library, Hostels, Departments, Sports Complex\n• Campus area: 40 acres with modern infrastructure\n\nWhich specific building or location are you looking for?`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
     
     // Facilities queries
     else if (lowerMessage.includes('facilities') || lowerMessage.includes('amenities')) {
+<<<<<<< HEAD
       return `🏢 Campus Facilities:\n${campusData.facilities.map(f => `• ${f}`).join('\n')}\n\n🏦 Banking: SBI & Andhra Bank on campus\n🚗 Transportation: Bus services available\n📱 WiFi: Available throughout campus\n\nNeed details about any specific facility?`
     }
     
@@ -292,20 +357,48 @@ const ChatBot = () => {
     // Placement queries
     else if (lowerMessage.includes('placement') || lowerMessage.includes('job') || lowerMessage.includes('internship') || lowerMessage.includes('career')) {
       return `💼 Training & Placement Cell:\n• Phone: ${campusData.contacts.placement}\n• Email: placement@nsut.ac.in\n• Office: Placement Block\n• Hours: 9:00 AM - 6:00 PM (Mon-Fri)\n\n🎯 Services:\n• Career guidance\n• Placement assistance\n• Industry interface\n• Internship coordination\n\nNeed specific placement information?`
+=======
+      return `🏢 Campus Facilities:\n${campusData.facilities.map(f => `• ${f}`).join('\n')}\n\nNeed more details about any specific facility?`
+    }
+    
+    // Contact information
+    else if (lowerMessage.includes('contact') || lowerMessage.includes('phone') || lowerMessage.includes('number')) {
+      return `📞 Important Contacts:\n• Admission Office: ${campusData.contacts.admission}\n• Academic Office: ${campusData.contacts.academic}\n• Hostel Office: ${campusData.contacts.hostel}\n• Medical Center: ${campusData.contacts.medical}\n• Security: ${campusData.contacts.security}\n\nWhich department do you need to contact?`
+    }
+    
+    // Events queries
+    else if (lowerMessage.includes('event') || lowerMessage.includes('fest') || lowerMessage.includes('festival')) {
+      return `🎉 Upcoming Events:\n${campusData.events.map(e => `• ${e}`).join('\n')}\n\nWant details about any specific event?`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
     
     // Sports queries
     else if (lowerMessage.includes('sports') || lowerMessage.includes('gym') || lowerMessage.includes('games')) {
+<<<<<<< HEAD
       return `⚽ Sports Complex:\n• Location: East Wing Campus\n• Facilities: Indoor & Outdoor courts\n• Gym: Modern equipment available\n• Sports: Cricket, Football, Basketball, Tennis, Badminton\n• Timings: 6:00 AM - 9:00 PM\n\n🏆 Sports Teams:\n• Team Daedalus Racing (ATV)\n• Various sports committees\n\nWhich sport are you interested in?`
     }
     
     // Canteen and food queries
     else if (lowerMessage.includes('canteen') || lowerMessage.includes('food') || lowerMessage.includes('campus pulse')) {
       return `🍽️ Campus Dining:\n• Main Canteen: Multiple food options\n• Campus Pulse: Smart ordering system\n• Mess: Available in hostels\n\n🚀 Campus Pulse Features:\n• Lost & Found system\n• Scholarship discovery\n• Smart canteen management\n• QR-based ordering\n\n🎯 Access: Menu → Campus Pulse\nNeed canteen timings or menu information?`
+=======
+      return `⚽ Sports Complex:\n• Location: East Wing Campus\n• Facilities: Indoor & Outdoor courts\n• Gym: Modern equipment available\n• Sports: Cricket, Football, Basketball, Tennis, Badminton\n• Timings: 6:00 AM - 9:00 PM\n\nWhich sport are you interested in?`
+    }
+    
+    // Medical queries
+    else if (lowerMessage.includes('medical') || lowerMessage.includes('health') || lowerMessage.includes('doctor')) {
+      return `🏥 Medical Center:\n• Location: Near Main Gate\n• Timings: 8:00 AM - 8:00 PM\n• Emergency: 24/7 available\n• Contact: ${campusData.contacts.medical}\n• Services: First aid, basic treatment, health checkups\n\nNeed emergency assistance?`
+    }
+    
+    // Admission queries
+    else if (lowerMessage.includes('admission') || lowerMessage.includes('fees') || lowerMessage.includes('course')) {
+      return `🎓 Admission Information:\n• Contact: ${campusData.contacts.admission}\n• Courses: Engineering, Management, Sciences\n• Admission through JEE Main, GATE, CAT\n• Website: nsut.ac.in for detailed information\n\nWhich course are you interested in?`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
     
     // Greeting responses
     else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+<<<<<<< HEAD
       return `👋 Hello! I'm your Campus Genie! I have access to comprehensive NSUT data:\n\n🔥 Popular Queries:\n• Library hours & facilities\n• Hostel information & mess timings\n• Current events & orientations\n• Medical services & doctors\n• Society information\n• Study materials & notes\n• Contact numbers\n• Campus map & directions\n\nWhat would you like to know about NSUT?`
     }
     
@@ -386,6 +479,15 @@ const ChatBot = () => {
         'Campus map', 'Contact numbers', 'Exam schedule'
       ]
       return `🤖 I'm here to help with campus information! Here are some popular queries:\n\n${suggestions.map(s => `🔹 ${s}`).join('\n')}\n\n💡 You can also ask about:\n• Specific departments or faculty\n• Society details and events\n• Emergency contacts\n• Study resources for any subject\n• Campus facilities and services\n\nTry asking: "What events are happening?" or "Show me technical societies"`
+=======
+      return `👋 Hello! I'm your Campus Genie! I can help you with:\n• Library hours & facilities\n• Hostel information\n• Exam schedules\n• Faculty contacts\n• Campus directions\n• Events & activities\n\nWhat would you like to know about NSUT?`
+    }
+    
+    // Default response with suggestions
+    else {
+      const suggestions = ['Library hours', 'Hostel info', 'Exam schedule', 'Faculty contacts', 'Campus map', 'Events', 'Sports facilities']
+      return `🤖 I'm here to help with campus information! Try asking about:\n${suggestions.map(s => `• ${s}`).join('\n')}\n\nOr ask me anything specific about NSUT campus!`
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
     }
   }
 
@@ -472,6 +574,7 @@ const ChatBot = () => {
                   <div
                     className={`max-w-[80%] p-3 rounded-2xl ${
                       message.sender === 'user'
+<<<<<<< HEAD
                         ? 'bg-blue-600 text-white'
                         : 'bg-gray-100 text-black border border-gray-300 shadow-sm'
                     }`}
@@ -479,6 +582,15 @@ const ChatBot = () => {
                     <p className="text-sm whitespace-pre-line font-medium text-inherit">{message.text}</p>
                     <p className={`text-xs mt-1 ${
                       message.sender === 'user' ? 'text-blue-100' : 'text-gray-700'
+=======
+                        ? 'bg-genie-500 text-white'
+                        : 'bg-gray-100 text-gray-800'
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-line">{message.text}</p>
+                    <p className={`text-xs mt-1 ${
+                      message.sender === 'user' ? 'text-white/70' : 'text-gray-500'
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
                     }`}>
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -494,7 +606,11 @@ const ChatBot = () => {
                   transition={{ delay: 0.5 }}
                   className="flex flex-wrap gap-2 px-2"
                 >
+<<<<<<< HEAD
                   {['Current Events', 'Medical Services', 'Technical Societies', 'Library Hours', 'Study Materials'].map((action) => (
+=======
+                  {['Library Hours', 'Hostel Info', 'Exam Schedule', 'Campus Map', 'Contact Info'].map((action) => (
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
                     <motion.button
                       key={action}
                       whileHover={{ scale: 1.05 }}
@@ -568,7 +684,11 @@ const ChatBot = () => {
               {inputMessage === '' && !isListening && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   <div className="text-xs text-gray-500 w-full mb-1">Quick search:</div>
+<<<<<<< HEAD
                   {['Current events', 'Doctor schedules', 'Society info', 'Emergency contacts'].map((suggestion) => (
+=======
+                  {['Library hours', 'Mess timings', 'Faculty contacts', 'Campus map'].map((suggestion) => (
+>>>>>>> cdeb9e5bbe0795990418cdae1283fa18e6f783d8
                     <motion.button
                       key={suggestion}
                       whileHover={{ scale: 1.05 }}
